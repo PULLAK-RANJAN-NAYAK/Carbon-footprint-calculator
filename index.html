@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>API Test</title>
+</head>
+<body>
+  <h2>FastAPI Calculator</h2>
+
+  <input type="number" id="num" placeholder="Enter number" />
+  <button onclick="send()">Calculate</button>
+
+  <p id="result"></p>
+
+  <script>
+    function send() {
+      const number = document.getElementById("num").value;
+
+      fetch("http://127.0.0.1:8000/calculate", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ number: Number(number) })
+      })
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("result").innerText =
+          "Result: " + data.result;
+      });
+    }
+  </script>
+</body>
+</html>
